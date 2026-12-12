@@ -1,0 +1,18 @@
+# Пороги производительности по окружениям. SUT работает на loop-устройствах внутри
+# контейнеров, поэтому пороги "ci" ловят регрессии (падение на порядок,
+# обрывы по задержке), а не сертифицируют железо. "lab" - для прогонов на железе.
+profiles:
+  ci:
+    min_randrw_iops: 300          # 4k randrw 70/30, iodepth 16, 4 jobs
+    max_randrw_p99_ms: 250
+    min_seq_write_mib_s: 20       # 1M sequential write
+    max_seq_p99_ms: 1500
+    fio_runtime_s: 15
+    max_fault_slowdown_factor: 25 # I/O under 15% loss may be at most 25x slower
+  lab:
+    min_randrw_iops: 5000
+    max_randrw_p99_ms: 20
+    min_seq_write_mib_s: 400
+    max_seq_p99_ms: 100
+    fio_runtime_s: 60
+    max_fault_slowdown_factor: 10
