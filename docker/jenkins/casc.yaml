@@ -1,0 +1,42 @@
+# Jenkins Configuration-as-Code: администратор, исполнители, инструмент Allure и
+# задача-пайплайн, запускающая ./Jenkinsfile из репозитория по адресу $REPO_URL.
+jenkins:
+  systemMessage: "Storage QA CI - Dockerized SUT (iSCSI / NFS / S3)"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID:-admin}"
+          password: "${JENKINS_ADMIN_PASSWORD:-admin}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+tool:
+  allure:
+    installations:
+      - name: "allure"
+        home: "/opt/allure"
+
+jobs:
+  - script: >
+      pipelineJob('storage-qa-pipeline') {
+        description('Smoke -> Regression -> Network fault-injection against the Dockerized storage SUT')
+        parameters {
+          choiceParam('SUITE', ['smoke', 'regression', 'fault_injection', 'full'], 'Test scope')
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url(System.getenv('REPO_URL') ?: 'file:///workspace') }
+                branch(System.getenv('REPO_BRANCH') ?: '*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+        triggers { scm('H/15 * * * *') }
+      }
