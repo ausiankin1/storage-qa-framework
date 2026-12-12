@@ -1,0 +1,7 @@
+date: 2026-12-12
+docker: 29.4.0 (OrbStack)
+kernel: 7.0.14-orbstack-00380-ga7e0a2dc9535
+host: macOS 26.4.1, 12 CPUs
+images: storage-target=708da0d013ec client=de9388da6258 s3=chrislusf/seaweedfs:4.57
+capabilities: iscsi=yes, nfs=yes, fio=yes, netem=yes, iptables=yes, tcpdump=yes, kmsg=yes, s3=yes
+host kernel notes: dm_raid and dm_thin_pool not available (NFS LV falls back to linear); ext4/xfs need explicit modprobe

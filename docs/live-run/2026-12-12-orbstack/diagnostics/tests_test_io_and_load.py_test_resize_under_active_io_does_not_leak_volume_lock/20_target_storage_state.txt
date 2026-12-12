@@ -1,0 +1,140 @@
+$ pvs -o+pv_used  (rc=0)
+  PV         VG         Fmt  Attr PSize    PFree    Used   
+  /dev/loop0 vg_storage lvm2 a--  1020.00m  572.00m 448.00m
+  /dev/loop1 vg_storage lvm2 a--  1020.00m 1020.00m      0 
+  /dev/loop2 vg_storage lvm2 a--  1020.00m 1020.00m      0 
+
+
+$ vgs  (rc=0)
+  VG         #PV #LV #SN Attr   VSize  VFree
+  vg_storage   3   2   0 wz--n- <2.99g 2.55g
+
+
+$ lvs -a -o+devices,lv_device_open  (rc=0)
+  LV               VG         Attr       LSize   Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert Devices        DevOpen   
+  nfs_share        vg_storage -wi-ao---- 256.00m                                                     /dev/loop0(0)        open
+  qa-c018dcad-2558 vg_storage -wi-ao---- 192.00m                                                     /dev/loop0(64)       open
+
+
+$ dmsetup info -c  (rc=0)
+Name                          Maj Min Stat Open Targ Event  UUID                                                                
+vg_storage-nfs_share          252   0 L--w    1    1      0 LVM-RdGF2DeGL1HNF5C3zmSlC2ner0uZwRWTvNwZFuxnUxHXk9vY3FaEZTNTspKDZZd1
+vg_storage-qa--c018dcad--2558 252   1 L--w    1    1      0 LVM-RdGF2DeGL1HNF5C3zmSlC2ner0uZwRWT2RV8TeDBTw2s3pXFlXj7sr0mTHlpNAY4
+
+
+$ losetup -l  (rc=0)
+NAME       SIZELIMIT OFFSET AUTOCLEAR RO BACK-FILE                        DIO LOG-SEC
+/dev/loop1         0      0         0  0 /var/lib/storage-disks/disk1.img   1     512
+/dev/loop2         0      0         0  0 /var/lib/storage-disks/disk2.img   1     512
+/dev/loop0         0      0         0  0 /var/lib/storage-disks/disk0.img   1     512
+
+
+$ tgtadm --lld iscsi --op show --mode target  (rc=0)
+Target 1: iqn.2026-12.lab.storageqa:qa-c018dcad-2558
+    System information:
+        Driver: iscsi
+        State: ready
+    I_T nexus information:
+    LUN information:
+        LUN: 0
+            Type: controller
+            SCSI ID: IET     00010000
+            SCSI SN: beaf10
+            Size: 0 MB, Block size: 1
+            Online: Yes
+            Removable media: No
+            Prevent removal: No
+            Readonly: No
+            SWP: No
+            Thin-provisioning: No
+            Backing store type: null
+            Backing store path: None
+            Backing store flags: 
+        LUN: 1
+            Type: disk
+            SCSI ID: IET     00010001
+            SCSI SN: beaf11
+            Size: 134 MB, Block size: 512
+            Online: Yes
+            Removable media: No
+            Prevent removal: No
+            Readonly: No
+            SWP: No
+            Thin-provisioning: No
+            Backing store type: rdwr
+            Backing store path: /dev/vg_storage/qa-c018dcad-2558
+            Backing store flags: 
+    Account information:
+    ACL information:
+        ALL
+
+
+$ ls -la /run/storage-agent/locks/  (rc=0)
+total 4
+drwxr-xr-x 1 root root  42 Dec 12 16:22 .
+drwxr-xr-x 1 root root  10 Dec 12 16:07 ..
+-rw-r--r-- 1 root root 110 Dec 12 16:22 qa-c018dcad-2558.lock
+
+
+$ for f in /run/storage-agent/locks/*.lock; do [ -f "$f" ] && echo "$f: $(cat $f)"; done; true  (rc=0)
+/run/storage-agent/locks/qa-c018dcad-2558.lock: {"op": "resize", "pid": 168, "thread": "Thread-8 (process_request_thread)", "acquired_at": 1797092560.3322132}
+
+
+$ cat /var/lib/storage-agent/state.json  (rc=0)
+{
+  "version": 1,
+  "volumes": {
+    "qa-c018dcad-2558": {
+      "name": "qa-c018dcad-2558",
+      "size_mb": 128,
+      "fs": "none",
+      "export": "iscsi",
+      "lv_path": "/dev/vg_storage/qa-c018dcad-2558",
+      "iqn": "iqn.2026-12.lab.storageqa:qa-c018dcad-2558",
+      "tid": 1,
+      "created_at": 1797092558.2445638,
+      "resized_at": null
+    }
+  }
+}
+
+$ df -h  (rc=0)
+Filesystem                        Size  Used Avail Use% Mounted on
+overlay                           218G   55G  164G  25% /
+none                              492K  4.0K  488K   1% /dev
+none                              5.9G     0  5.9G   0% /dev/shm
+orbstack                          5.9G  512K  5.9G   1% /usr/lib/modules
+/dev/vdb1                         218G   55G  164G  25% /etc/hosts
+/dev/mapper/vg_storage-nfs_share  224M   24K  206M   1% /exports/share
+
+
+$ lsblk  (rc=0)
+NAME                            MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0                             7:0    0     1G  0 loop 
+|-vg_storage-nfs_share          252:0    0   256M  0 lvm  /exports/share
+`-vg_storage-qa--c018dcad--2558 252:1    0   192M  0 lvm  
+loop1                             7:1    0     1G  0 loop 
+loop2                             7:2    0     1G  0 loop 
+nbd0                             43:0    0     0B  0 disk 
+nbd1                             43:32   0     0B  0 disk 
+nbd2                             43:64   0     0B  0 disk 
+nbd3                             43:96   0     0B  0 disk 
+zram0                           253:0    0  11.7G  0 disk [SWAP]
+vda                             254:0    0 405.4M  1 disk 
+vdb                             254:16   0 460.4G  0 disk 
+`-vdb1                          254:17   0 460.4G  0 part /var/lib/storage-agent
+                                                          /var/lib/storage-disks
+                                                          /etc/hosts
+                                                          /etc/hostname
+                                                          /etc/resolv.conf
+vdc                             254:32   0     1G  0 disk [SWAP]
+
+
+$ mount | grep -E 'vg_storage|/mnt/qa|/exports'  (rc=0)
+/dev/mapper/vg_storage-nfs_share on /exports/share type ext4 (rw,relatime)
+
+
+$ svc status storage-agent; svc status tgtd; svc status ganesha  (rc=0)
+storage-agent active (running) pid 168
+tgtd active (running) pid 31
+ganesha active (running) pid 135

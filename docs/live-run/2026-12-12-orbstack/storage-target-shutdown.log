@@ -1,0 +1,35 @@
+storage-target-1  | sshd started (pid 20)
+storage-target-1  | tgtd started (pid 36)
+storage-target-1  | 2026-12-12T16:27:42+00:00 [setup] creating sparse disk image /var/lib/storage-disks/disk0.img (1024 MiB)
+storage-target-1  | 2026-12-12T16:27:42+00:00 [setup] attached /var/lib/storage-disks/disk0.img -> /dev/loop0
+storage-target-1  | 2026-12-12T16:27:42+00:00 [setup] creating sparse disk image /var/lib/storage-disks/disk1.img (1024 MiB)
+storage-target-1  | 2026-12-12T16:27:42+00:00 [setup] attached /var/lib/storage-disks/disk1.img -> /dev/loop1
+storage-target-1  | 2026-12-12T16:27:42+00:00 [setup] creating sparse disk image /var/lib/storage-disks/disk2.img (1024 MiB)
+storage-target-1  | 2026-12-12T16:27:42+00:00 [setup] attached /var/lib/storage-disks/disk2.img -> /dev/loop2
+storage-target-1  | 2026-12-12T16:27:43+00:00 [setup] created VG vg_storage on /dev/loop0 /dev/loop1 /dev/loop2
+storage-target-1  | 2026-12-12T16:27:43+00:00 [setup] dm-raid unavailable - creating linear LV vg_storage/nfs_share
+storage-target-1  |   WARNING: Logical volume vg_storage/nfs_share not zeroed.
+storage-target-1  | 2026-12-12T16:27:43+00:00 [setup] NFS backing store mounted at /exports/share
+storage-target-1  | 2026-12-12T16:27:43+00:00 [setup] iSCSI target daemon ready
+storage-target-1  |   VG         #PV #LV VSize  VFree 
+storage-target-1  |   vg_storage   3   1 <2.99g <2.74g
+storage-target-1  |   LV        LSize   Type   Attr      
+storage-target-1  |   nfs_share 256.00m linear -wi-ao----
+storage-target-1  | 2026-12-12T16:27:43+00:00 [setup] storage provisioning complete
+storage-target-1  | rpcbind started (pid 131)
+storage-target-1  | ganesha started (pid 140)
+storage-target-1  | storage-agent started (pid 172)
+storage-target-1  | 2026-12-12T16:27:44+00:00 [entrypoint] storage target ready: 172.31.0.10 172.30.0.10 
+storage-target-1  | 2026-12-12T16:27:55+00:00 [entrypoint] SIGTERM received - tearing down storage stack
+storage-target-1  | 2026-12-12T16:27:55+00:00 [teardown] stopping services
+storage-target-1  | storage-agent stopped
+storage-target-1  | ganesha stopped
+storage-target-1  | tgtd not running
+storage-target-1  | 2026-12-12T16:27:55+00:00 [teardown] unmounting /exports/share
+storage-target-1  | 2026-12-12T16:27:55+00:00 [teardown] LV open count before deactivation: 0 (waited 0s)
+storage-target-1  | 2026-12-12T16:27:55+00:00 [teardown] deactivating VG vg_storage
+storage-target-1  | 2026-12-12T16:27:55+00:00 [teardown] detaching /dev/loop0 (/var/lib/storage-disks/disk0.img)
+storage-target-1  | 2026-12-12T16:27:55+00:00 [teardown] detaching /dev/loop1 (/var/lib/storage-disks/disk1.img)
+storage-target-1  | 2026-12-12T16:27:55+00:00 [teardown] detaching /dev/loop2 (/var/lib/storage-disks/disk2.img)
+storage-target-1  | 2026-12-12T16:27:55+00:00 [teardown] done
+storage-target-1  | sshd stopped

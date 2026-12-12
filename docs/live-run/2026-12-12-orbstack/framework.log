@@ -1,0 +1,71 @@
+2026-12-12 16:22:31,278 INFO storage_qa_framework.core.agent_client: agent GET /health -> 200 (0.02s) request_id=f96ccad95882
+2026-12-12 16:22:31,341 INFO storage_qa_framework.core.ssh_client: SSH connected to root@target-mgmt:22 (attempt 1)
+2026-12-12 16:22:31,413 INFO storage_qa_framework.core.agent_client: agent GET /v1/volumes -> 200 (0.00s) request_id=0aaab1895839
+2026-12-12 16:22:31,541 INFO storage_qa_framework.core.capabilities: environment capabilities: iscsi=yes, nfs=yes, fio=yes, netem=yes, iptables=yes, tcpdump=yes, kmsg=yes, s3=yes
+2026-12-12 16:22:31,738 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 201 (0.11s) request_id=39f8ee2184cc
+2026-12-12 16:22:31,738 INFO storage_qa_framework.core.storage_manager: provisioned qa-262e4eab-2551 (128 MiB, ext4, iscsi)
+2026-12-12 16:22:32,368 INFO storage_qa_framework.core.agent_client: agent DELETE /v1/volumes/qa-262e4eab-2551 -> 200 (0.04s) request_id=59cfc09fb8d6
+2026-12-12 16:22:32,434 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=91bff29bdc28
+2026-12-12 16:22:32,498 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=e66ccde1e9a2
+2026-12-12 16:22:32,565 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=084d3454211f
+2026-12-12 16:22:32,630 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=93822958a39e
+2026-12-12 16:22:32,695 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=1d7147daeba2
+2026-12-12 16:22:32,760 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=2b7227fcd151
+2026-12-12 16:22:32,826 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=31f5cc498f20
+2026-12-12 16:22:32,889 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=0d42a167e352
+2026-12-12 16:22:32,952 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=fb47a909af17
+2026-12-12 16:22:33,001 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=3f3f94c8061f
+2026-12-12 16:22:33,082 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=fc300fe40585
+2026-12-12 16:22:33,147 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=ce29b811e73c
+2026-12-12 16:22:33,214 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=ab0dcc977145
+2026-12-12 16:22:33,276 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=dd263d9ac209
+2026-12-12 16:22:33,342 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=e87cedf585b8
+2026-12-12 16:22:33,409 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=3e26f56a53f4
+2026-12-12 16:22:33,475 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=6ac379796d35
+2026-12-12 16:22:33,543 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=ad664ba53315
+2026-12-12 16:22:33,610 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=ddc038b29a83
+2026-12-12 16:22:33,674 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=4b82561d5a2e
+2026-12-12 16:22:33,760 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 507 (0.02s) request_id=b3e72ff883e9
+2026-12-12 16:22:33,825 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=885670b0d0cf
+2026-12-12 16:22:33,888 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=3912f0690aae
+2026-12-12 16:22:33,956 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=f2f41496c428
+2026-12-12 16:22:34,029 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 400 (0.00s) request_id=32dec8a63a21
+2026-12-12 16:22:34,092 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=0d14b28829a1
+2026-12-12 16:22:34,184 INFO storage_qa_framework.core.agent_client: agent GET /health -> 200 (0.03s) request_id=719cfa739d8b
+2026-12-12 16:22:34,244 INFO storage_qa_framework.core.agent_client: agent GET /metrics -> 200 (0.02s) request_id=f1a57405f3ea
+2026-12-12 16:22:34,405 INFO storage_qa_framework.core.agent_client: agent GET /health -> 200 (0.03s) request_id=d09fb63a6f67
+2026-12-12 16:22:34,567 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 201 (0.10s) request_id=d06af6ba907f
+2026-12-12 16:22:34,568 INFO storage_qa_framework.core.storage_manager: provisioned qa-5bc0e21b-2554 (64 MiB, ext4, iscsi)
+2026-12-12 16:22:34,733 INFO storage_qa_framework.core.agent_client: agent GET /v1/volumes -> 200 (0.00s) request_id=574ae1c95469
+2026-12-12 16:22:34,822 INFO storage_qa_framework.core.agent_client: agent DELETE /v1/volumes/qa-5bc0e21b-2554 -> 200 (0.05s) request_id=45d173c3a50f
+2026-12-12 16:22:35,028 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 201 (0.14s) request_id=f6016d7e0d4e
+2026-12-12 16:22:35,028 INFO storage_qa_framework.core.storage_manager: provisioned qa-4c928c1e-2554 (320 MiB, xfs, iscsi)
+2026-12-12 16:22:35,194 INFO storage_qa_framework.core.agent_client: agent GET /v1/volumes -> 200 (0.00s) request_id=8eb4351bd60f
+2026-12-12 16:22:35,273 INFO storage_qa_framework.core.agent_client: agent DELETE /v1/volumes/qa-4c928c1e-2554 -> 200 (0.04s) request_id=843214ab1e48
+2026-12-12 16:22:35,435 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 201 (0.10s) request_id=e7abcf4afa54
+2026-12-12 16:22:35,435 INFO storage_qa_framework.core.storage_manager: provisioned qa-6b3e55df-2555 (32 MiB, none, iscsi)
+2026-12-12 16:22:35,556 INFO storage_qa_framework.core.agent_client: agent GET /v1/volumes -> 200 (0.00s) request_id=4b6b4c1e4aa3
+2026-12-12 16:22:35,635 INFO storage_qa_framework.core.agent_client: agent DELETE /v1/volumes/qa-6b3e55df-2555 -> 200 (0.04s) request_id=287005b8557e
+2026-12-12 16:22:37,149 INFO storage_qa_framework.core.ssh_client: SSH session to target-mgmt is down - reconnecting
+2026-12-12 16:22:37,212 INFO storage_qa_framework.core.ssh_client: SSH connected to root@target-mgmt:22 (attempt 1)
+2026-12-12 16:22:37,278 INFO storage_qa_framework.core.agent_client: agent GET /v1/volumes -> 200 (0.00s) request_id=e7bcb382f371
+2026-12-12 16:22:37,803 INFO storage_qa_framework.core.agent_client: agent GET /health -> 200 (0.03s) request_id=0c48b91034e0
+2026-12-12 16:22:37,866 INFO storage_qa_framework.core.ssh_client: SSH connected to root@target-mgmt:22 (attempt 1)
+2026-12-12 16:22:37,941 INFO storage_qa_framework.core.agent_client: agent GET /v1/volumes -> 200 (0.00s) request_id=b74196336b54
+2026-12-12 16:22:38,071 INFO storage_qa_framework.core.capabilities: environment capabilities: iscsi=yes, nfs=yes, fio=yes, netem=yes, iptables=yes, tcpdump=yes, kmsg=yes, s3=yes
+2026-12-12 16:22:38,249 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes -> 201 (0.10s) request_id=8304175cadf2
+2026-12-12 16:22:38,250 INFO storage_qa_framework.core.storage_manager: provisioned qa-c018dcad-2558 (128 MiB, none, iscsi)
+2026-12-12 16:22:38,272 INFO storage_qa_framework.core.storage_manager: fio 'bug1427-load' started in background on target-mgmt (pid 485)
+2026-12-12 16:22:45,565 INFO storage_qa_framework.core.agent_client: agent POST /v1/volumes/qa-c018dcad-2558/resize -> 503 (5.25s) request_id=ea0f56c8ba13
+2026-12-12 16:22:58,701 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=88f47538f090
+2026-12-12 16:22:58,749 INFO storage_qa_framework.core.agent_client: agent GET /v1/volumes/qa-c018dcad-2558 -> 200 (0.00s) request_id=c4898699b28c
+2026-12-12 16:22:58,792 INFO storage_qa_framework.core.agent_client: agent DELETE /v1/volumes/qa-c018dcad-2558 -> 423 (0.00s) request_id=d54c9ca91436
+2026-12-12 16:22:59,615 INFO storage_qa_framework.core.agent_client: agent GET /health -> 200 (0.03s) request_id=ebdb8d44cd75
+2026-12-12 16:22:59,659 INFO storage_qa_framework.core.agent_client: agent GET /v1/locks -> 200 (0.00s) request_id=c4270016a64c
+2026-12-12 16:22:59,974 ERROR storage_qa_framework.core.diagnostics: diagnostics for tests/test_io_and_load.py::test_resize_under_active_io_does_not_leak_volume_lock written to /artifacts/diagnostics/tests_test_io_and_load.py_test_resize_under_active_io_does_not_leak_volume_lock
+2026-12-12 16:22:59,977 INFO storage_qa_framework.core.agent_client: agent DELETE /v1/volumes/qa-c018dcad-2558 -> 423 (0.00s) request_id=f53c2e988cf5
+2026-12-12 16:22:59,977 WARNING storage_qa_framework.core.storage_manager: teardown: breaking stale lock on qa-c018dcad-2558: {'error': 'volume_locked', 'message': "volume 'qa-c018dcad-2558' is locked by another operation", 'details': {'holder': {'op': 'resize', 'pid': 168, 'thread': 'Thread-8 (process_request_thread)', 'acquired_at': 1797092560.3322132}}, 'request_id': 'f53c2e988cf5'}
+2026-12-12 16:23:00,089 INFO storage_qa_framework.core.agent_client: agent DELETE /v1/volumes/qa-c018dcad-2558 -> 200 (0.04s) request_id=d6e80a7e24b7
+2026-12-12 16:23:00,092 INFO storage_qa_framework.core.ssh_client: SSH session to target-mgmt is down - reconnecting
+2026-12-12 16:23:00,156 INFO storage_qa_framework.core.ssh_client: SSH connected to root@target-mgmt:22 (attempt 1)
+2026-12-12 16:23:00,224 INFO storage_qa_framework.core.agent_client: agent GET /v1/volumes -> 200 (0.00s) request_id=b54e1bdbf59b

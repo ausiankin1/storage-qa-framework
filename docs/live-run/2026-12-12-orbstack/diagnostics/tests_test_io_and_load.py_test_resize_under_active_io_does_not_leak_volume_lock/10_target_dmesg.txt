@@ -1,0 +1,2 @@
+2026-12-12T16:22:45,508782+00:00 storage-agent[168]: WARNING request_id=ea0f56c8ba13 POST /v1/volumes/qa-c018dcad-2558/resize -> 503 quiesce_timeout: volume 'qa-c018dcad-2558' did not quiesce within 5.0s (active I/O) {'volume': 'qa-c018dcad-2558'}
+2026-12-12T16:22:58,693567+00:00 storage-agent[168]: WARNING request_id=d54c9ca91436 DELETE /v1/volumes/qa-c018dcad-2558 -> 423 volume_locked: volume 'qa-c018dcad-2558' is locked by another operation {'holder': {'op': 'resize', 'pid': 168, 'thread': 'Thread-8 (process_request_thread)', 'acquired_at': 1797092560.3322132}}

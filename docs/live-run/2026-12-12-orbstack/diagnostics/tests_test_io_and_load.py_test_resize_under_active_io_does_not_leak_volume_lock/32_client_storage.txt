@@ -1,0 +1,28 @@
+$ iscsiadm -m session -P 3  (rc=21)
+iscsiadm: No active sessions.
+
+
+$ lsblk  (rc=0)
+NAME                            MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0                             7:0    0     1G  0 loop 
+├─vg_storage-nfs_share          252:0    0   256M  0 lvm  
+└─vg_storage-qa--c018dcad--2558 252:1    0   192M  0 lvm  
+loop1                             7:1    0     1G  0 loop 
+loop2                             7:2    0     1G  0 loop 
+nbd0                             43:0    0     0B  0 disk 
+nbd1                             43:32   0     0B  0 disk 
+nbd2                             43:64   0     0B  0 disk 
+nbd3                             43:96   0     0B  0 disk 
+zram0                           253:0    0  11.7G  0 disk [SWAP]
+vda                             254:0    0 405.4M  1 disk 
+vdb                             254:16   0 460.4G  0 disk 
+└─vdb1                          254:17   0 460.4G  0 part /etc/hosts
+                                                          /etc/hostname
+                                                          /etc/resolv.conf
+vdc                             254:32   0     1G  0 disk [SWAP]
+
+
+$ mount | grep -E '/mnt/qa|nfs'  (rc=1)
+
+
+$ grep -A30 'fstype nfs4' /proc/self/mountstats | head -60  (rc=0)

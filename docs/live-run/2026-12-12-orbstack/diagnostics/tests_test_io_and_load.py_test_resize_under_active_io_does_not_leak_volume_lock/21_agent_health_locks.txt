@@ -1,0 +1,3 @@
+{'status': 'ok', 'uptime_s': 40.0, 'volumes': 1, 'locks_held': 1, 'iscsi_target': 'up', 'vg_name': 'vg_storage', 'patch_bug_1427': False, 'vg_size_bytes': 3208642560, 'vg_free_bytes': 2738880512}
+
+{'qa-c018dcad-2558': {'op': 'resize', 'pid': 168, 'thread': 'Thread-8 (process_request_thread)', 'acquired_at': 1797092560.3322132}}

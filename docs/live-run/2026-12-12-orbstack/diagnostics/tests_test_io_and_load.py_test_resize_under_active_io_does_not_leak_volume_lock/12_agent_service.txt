@@ -1,0 +1,100 @@
+2026-12-12 16:22:34,779 INFO [Thread-5 (process_request_thread)] http 172.30.0.20 - "DELETE /v1/volumes/qa-5bc0e21b-2554 HTTP/1.1" 200 -
+2026-12-12 16:22:34,845 INFO [Thread-5 (process_request_thread)] exec: vgs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units b --nosuffix -o vg_size,vg_free vg_storage
+2026-12-12 16:22:34,872 INFO [Thread-5 (process_request_thread)] lock acquired volume=qa-4c928c1e-2554 op=create
+2026-12-12 16:22:34,872 INFO [Thread-5 (process_request_thread)] exec: lvcreate --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' -y -W n -Z n -n qa-4c928c1e-2554 -L 320M vg_storage
+2026-12-12 16:22:34,900 INFO [Thread-5 (process_request_thread)] exec: vgmknodes --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' vg_storage
+2026-12-12 16:22:34,928 INFO [Thread-5 (process_request_thread)] exec: wipefs -aq /dev/vg_storage/qa-4c928c1e-2554
+2026-12-12 16:22:34,935 INFO [Thread-5 (process_request_thread)] exec: dd if=/dev/zero of=/dev/vg_storage/qa-4c928c1e-2554 bs=1M count=1 oflag=direct conv=fsync status=none
+2026-12-12 16:22:34,943 INFO [Thread-5 (process_request_thread)] exec: mkfs.xfs -q -f -L qa-4c928c1e- /dev/vg_storage/qa-4c928c1e-2554
+2026-12-12 16:22:34,960 INFO [Thread-5 (process_request_thread)] exec: lvs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units m --nosuffix -o lv_size vg_storage/qa-4c928c1e-2554
+2026-12-12 16:22:34,978 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode target
+2026-12-12 16:22:34,984 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op new --mode target --tid 1 -T iqn.2026-12.lab.storageqa:qa-4c928c1e-2554
+2026-12-12 16:22:34,984 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op new --mode logicalunit --tid 1 --lun 1 -b /dev/vg_storage/qa-4c928c1e-2554
+2026-12-12 16:22:34,985 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op bind --mode target --tid 1 -I ALL
+2026-12-12 16:22:34,987 INFO [Thread-5 (process_request_thread)] lock released volume=qa-4c928c1e-2554
+2026-12-12 16:22:34,987 INFO [Thread-5 (process_request_thread)] volume created name=qa-4c928c1e-2554 size_mb=320 fs=xfs export=iscsi
+2026-12-12 16:22:34,987 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode conn --tid 1
+2026-12-12 16:22:34,988 INFO [Thread-5 (process_request_thread)] http 172.30.0.20 - "POST /v1/volumes HTTP/1.1" 201 -
+2026-12-12 16:22:35,193 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode conn --tid 1
+2026-12-12 16:22:35,194 INFO [Thread-5 (process_request_thread)] http 172.30.0.20 - "GET /v1/volumes HTTP/1.1" 200 -
+2026-12-12 16:22:35,195 INFO [Thread-5 (process_request_thread)] lock acquired volume=qa-4c928c1e-2554 op=delete
+2026-12-12 16:22:35,195 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode conn --tid 1
+2026-12-12 16:22:35,196 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op delete --force --mode target --tid 1
+2026-12-12 16:22:35,198 INFO [Thread-5 (process_request_thread)] exec: lvremove --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' -f vg_storage/qa-4c928c1e-2554
+2026-12-12 16:22:35,232 INFO [Thread-5 (process_request_thread)] lock released volume=qa-4c928c1e-2554
+2026-12-12 16:22:35,232 INFO [Thread-5 (process_request_thread)] volume deleted name=qa-4c928c1e-2554
+2026-12-12 16:22:35,232 INFO [Thread-5 (process_request_thread)] http 172.30.0.20 - "DELETE /v1/volumes/qa-4c928c1e-2554 HTTP/1.1" 200 -
+2026-12-12 16:22:35,296 INFO [Thread-5 (process_request_thread)] exec: vgs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units b --nosuffix -o vg_size,vg_free vg_storage
+2026-12-12 16:22:35,321 INFO [Thread-5 (process_request_thread)] lock acquired volume=qa-6b3e55df-2555 op=create
+2026-12-12 16:22:35,321 INFO [Thread-5 (process_request_thread)] exec: lvcreate --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' -y -W n -Z n -n qa-6b3e55df-2555 -L 32M vg_storage
+2026-12-12 16:22:35,340 INFO [Thread-5 (process_request_thread)] exec: vgmknodes --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' vg_storage
+2026-12-12 16:22:35,358 INFO [Thread-5 (process_request_thread)] exec: wipefs -aq /dev/vg_storage/qa-6b3e55df-2555
+2026-12-12 16:22:35,360 INFO [Thread-5 (process_request_thread)] exec: dd if=/dev/zero of=/dev/vg_storage/qa-6b3e55df-2555 bs=1M count=1 oflag=direct conv=fsync status=none
+2026-12-12 16:22:35,365 INFO [Thread-5 (process_request_thread)] exec: lvs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units m --nosuffix -o lv_size vg_storage/qa-6b3e55df-2555
+2026-12-12 16:22:35,382 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode target
+2026-12-12 16:22:35,382 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op new --mode target --tid 1 -T iqn.2026-12.lab.storageqa:qa-6b3e55df-2555
+2026-12-12 16:22:35,382 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op new --mode logicalunit --tid 1 --lun 1 -b /dev/vg_storage/qa-6b3e55df-2555
+2026-12-12 16:22:35,388 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op bind --mode target --tid 1 -I ALL
+2026-12-12 16:22:35,390 INFO [Thread-5 (process_request_thread)] lock released volume=qa-6b3e55df-2555
+2026-12-12 16:22:35,390 INFO [Thread-5 (process_request_thread)] volume created name=qa-6b3e55df-2555 size_mb=32 fs=none export=iscsi
+2026-12-12 16:22:35,390 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode conn --tid 1
+2026-12-12 16:22:35,392 INFO [Thread-5 (process_request_thread)] http 172.30.0.20 - "POST /v1/volumes HTTP/1.1" 201 -
+2026-12-12 16:22:35,555 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode conn --tid 1
+2026-12-12 16:22:35,556 INFO [Thread-5 (process_request_thread)] http 172.30.0.20 - "GET /v1/volumes HTTP/1.1" 200 -
+2026-12-12 16:22:35,557 INFO [Thread-5 (process_request_thread)] lock acquired volume=qa-6b3e55df-2555 op=delete
+2026-12-12 16:22:35,557 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode conn --tid 1
+2026-12-12 16:22:35,557 INFO [Thread-5 (process_request_thread)] exec: tgtadm --lld iscsi --op delete --force --mode target --tid 1
+2026-12-12 16:22:35,558 INFO [Thread-5 (process_request_thread)] exec: lvremove --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' -f vg_storage/qa-6b3e55df-2555
+2026-12-12 16:22:35,594 INFO [Thread-5 (process_request_thread)] lock released volume=qa-6b3e55df-2555
+2026-12-12 16:22:35,594 INFO [Thread-5 (process_request_thread)] volume deleted name=qa-6b3e55df-2555
+2026-12-12 16:22:35,594 INFO [Thread-5 (process_request_thread)] http 172.30.0.20 - "DELETE /v1/volumes/qa-6b3e55df-2555 HTTP/1.1" 200 -
+2026-12-12 16:22:37,277 INFO [Thread-5 (process_request_thread)] http 172.30.0.20 - "GET /v1/volumes HTTP/1.1" 200 -
+2026-12-12 16:22:37,774 INFO [Thread-8 (process_request_thread)] exec: vgs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units b --nosuffix -o vg_size,vg_free vg_storage
+2026-12-12 16:22:37,797 INFO [Thread-8 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode sys
+2026-12-12 16:22:37,803 INFO [Thread-8 (process_request_thread)] http 172.30.0.20 - "GET /health HTTP/1.1" 200 -
+2026-12-12 16:22:37,941 INFO [Thread-8 (process_request_thread)] http 172.30.0.20 - "GET /v1/volumes HTTP/1.1" 200 -
+2026-12-12 16:22:38,152 INFO [Thread-8 (process_request_thread)] exec: vgs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units b --nosuffix -o vg_size,vg_free vg_storage
+2026-12-12 16:22:38,175 INFO [Thread-8 (process_request_thread)] lock acquired volume=qa-c018dcad-2558 op=create
+2026-12-12 16:22:38,175 INFO [Thread-8 (process_request_thread)] exec: lvcreate --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' -y -W n -Z n -n qa-c018dcad-2558 -L 128M vg_storage
+2026-12-12 16:22:38,203 INFO [Thread-8 (process_request_thread)] exec: vgmknodes --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' vg_storage
+2026-12-12 16:22:38,217 INFO [Thread-8 (process_request_thread)] exec: wipefs -aq /dev/vg_storage/qa-c018dcad-2558
+2026-12-12 16:22:38,221 INFO [Thread-8 (process_request_thread)] exec: dd if=/dev/zero of=/dev/vg_storage/qa-c018dcad-2558 bs=1M count=1 oflag=direct conv=fsync status=none
+2026-12-12 16:22:38,225 INFO [Thread-8 (process_request_thread)] exec: lvs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units m --nosuffix -o lv_size vg_storage/qa-c018dcad-2558
+2026-12-12 16:22:38,244 INFO [Thread-8 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode target
+2026-12-12 16:22:38,245 INFO [Thread-8 (process_request_thread)] exec: tgtadm --lld iscsi --op new --mode target --tid 1 -T iqn.2026-12.lab.storageqa:qa-c018dcad-2558
+2026-12-12 16:22:38,245 INFO [Thread-8 (process_request_thread)] exec: tgtadm --lld iscsi --op new --mode logicalunit --tid 1 --lun 1 -b /dev/vg_storage/qa-c018dcad-2558
+2026-12-12 16:22:38,246 INFO [Thread-8 (process_request_thread)] exec: tgtadm --lld iscsi --op bind --mode target --tid 1 -I ALL
+2026-12-12 16:22:38,248 INFO [Thread-8 (process_request_thread)] lock released volume=qa-c018dcad-2558
+2026-12-12 16:22:38,248 INFO [Thread-8 (process_request_thread)] volume created name=qa-c018dcad-2558 size_mb=128 fs=none export=iscsi
+2026-12-12 16:22:38,248 INFO [Thread-8 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode conn --tid 1
+2026-12-12 16:22:38,249 INFO [Thread-8 (process_request_thread)] http 172.30.0.20 - "POST /v1/volumes HTTP/1.1" 201 -
+2026-12-12 16:22:38,541 INFO [Thread-9 (process_request_thread)] exec: vgs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units b --nosuffix -o vg_size,vg_free vg_storage
+2026-12-12 16:22:38,560 INFO [Thread-9 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode sys
+2026-12-12 16:22:38,560 INFO [Thread-9 (process_request_thread)] http 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-12 16:22:40,314 INFO [Thread-8 (process_request_thread)] exec: vgs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units b --nosuffix -o vg_size,vg_free vg_storage
+2026-12-12 16:22:40,332 INFO [Thread-8 (process_request_thread)] lock acquired volume=qa-c018dcad-2558 op=resize
+2026-12-12 16:22:40,332 INFO [Thread-8 (process_request_thread)] exec: lvextend --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' -L 192M vg_storage/qa-c018dcad-2558
+2026-12-12 16:22:41,559 INFO [Thread-8 (process_request_thread)] quiesce: volume=qa-c018dcad-2558 still has active I/O, waiting
+2026-12-12 16:22:42,561 INFO [Thread-8 (process_request_thread)] quiesce: volume=qa-c018dcad-2558 still has active I/O, waiting
+2026-12-12 16:22:43,562 INFO [Thread-8 (process_request_thread)] quiesce: volume=qa-c018dcad-2558 still has active I/O, waiting
+2026-12-12 16:22:43,585 INFO [Thread-10 (process_request_thread)] exec: vgs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units b --nosuffix -o vg_size,vg_free vg_storage
+2026-12-12 16:22:43,607 INFO [Thread-10 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode sys
+2026-12-12 16:22:43,609 INFO [Thread-10 (process_request_thread)] http 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-12 16:22:44,562 INFO [Thread-8 (process_request_thread)] quiesce: volume=qa-c018dcad-2558 still has active I/O, waiting
+2026-12-12 16:22:45,564 INFO [Thread-8 (process_request_thread)] quiesce: volume=qa-c018dcad-2558 still has active I/O, waiting
+2026-12-12 16:22:45,565 WARNING [Thread-8 (process_request_thread)] request_id=ea0f56c8ba13 POST /v1/volumes/qa-c018dcad-2558/resize -> 503 quiesce_timeout: volume 'qa-c018dcad-2558' did not quiesce within 5.0s (active I/O) {'volume': 'qa-c018dcad-2558'}
+2026-12-12 16:22:45,565 INFO [Thread-8 (process_request_thread)] http 172.30.0.20 - "POST /v1/volumes/qa-c018dcad-2558/resize HTTP/1.1" 503 -
+2026-12-12 16:22:48,621 INFO [Thread-11 (process_request_thread)] exec: vgs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units b --nosuffix -o vg_size,vg_free vg_storage
+2026-12-12 16:22:48,641 INFO [Thread-11 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode sys
+2026-12-12 16:22:48,644 INFO [Thread-11 (process_request_thread)] http 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-12 16:22:53,659 INFO [Thread-12 (process_request_thread)] exec: vgs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units b --nosuffix -o vg_size,vg_free vg_storage
+2026-12-12 16:22:53,675 INFO [Thread-12 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode sys
+2026-12-12 16:22:53,677 INFO [Thread-12 (process_request_thread)] http 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-12 16:22:58,692 INFO [Thread-13 (process_request_thread)] exec: vgs --config 'activation{udev_sync=0 udev_rules=0 verify_udev_operations=1} devices{obtain_device_list_from_udev=0}' --noheadings --units b --nosuffix -o vg_size,vg_free vg_storage
+2026-12-12 16:22:58,701 INFO [Thread-8 (process_request_thread)] http 172.30.0.20 - "GET /v1/locks HTTP/1.1" 200 -
+2026-12-12 16:22:58,718 INFO [Thread-13 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode sys
+2026-12-12 16:22:58,718 INFO [Thread-13 (process_request_thread)] http 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+2026-12-12 16:22:58,748 INFO [Thread-8 (process_request_thread)] exec: tgtadm --lld iscsi --op show --mode conn --tid 1
+2026-12-12 16:22:58,749 INFO [Thread-8 (process_request_thread)] http 172.30.0.20 - "GET /v1/volumes/qa-c018dcad-2558 HTTP/1.1" 200 -
+2026-12-12 16:22:58,749 WARNING [Thread-8 (process_request_thread)] request_id=d54c9ca91436 DELETE /v1/volumes/qa-c018dcad-2558 -> 423 volume_locked: volume 'qa-c018dcad-2558' is locked by another operation {'holder': {'op': 'resize', 'pid': 168, 'thread': 'Thread-8 (process_request_thread)', 'acquired_at': 1797092560.3322132}}
+2026-12-12 16:22:58,750 INFO [Thread-8 (process_request_thread)] http 172.30.0.20 - "DELETE /v1/volumes/qa-c018dcad-2558 HTTP/1.1" 423 -
