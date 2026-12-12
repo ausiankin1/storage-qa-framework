@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "storage-qa-framework"
+version = "1.0.0"
+description = "Infrastructure & storage test automation framework (iSCSI / NFS / S3 / LVM, network fault injection)"
+requires-python = ">=3.11"
+dependencies = ["paramiko>=3.4", "requests>=2.32", "PyYAML>=6.0", "boto3>=1.34"]
+
+[project.optional-dependencies]
+windows = ["pywinrm>=0.4.3"]
+
+[tool.setuptools.packages.find]
+include = ["storage_qa_framework*"]
+
+[tool.setuptools.package-data]
+"storage_qa_framework.resources" = ["*.yaml"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --tb=short -p no:cacheprovider -p storage_qa_framework.pytest_plugin"
+log_cli_level = "INFO"
+log_cli_format = "%(asctime)s %(levelname)-7s %(name)s: %(message)s"
+timeout = 900
+markers = [
+    "smoke: fast gate (<5 min) - SUT alive, basic provisioning and data paths",
+    "regression: full functional coverage, run on every merge",
+    "fault_injection: network fault injection (tc/netem, iptables, link flap)",
+    "load: fio-driven parallel I/O, integrity under load and performance gates",
+    "negative: error paths, invalid input, ENOSPC, kernel/daemon log audits",
+    "crud: volume lifecycle",
+    "windows: needs a Windows initiator (--win-host)",
+    "unit: framework/agent unit tests, no SUT required",
+    "requires(*caps): skip unless the environment has these capabilities (see core/capabilities.py)",
+    "bug(id): test guards a known defect; id is attached to the report",
+    "order_last: run after all other tests (session-wide audits)",
+]
+filterwarnings = ["ignore::DeprecationWarning:paramiko.*", "ignore::DeprecationWarning:botocore.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "BLE", "UP", "N", "S", "SIM", "RUF", "PT"]
+ignore = ["S101", "S108", "S602", "S603", "S604", "S607", "S311", "RUF001", "RUF002", "RUF003", "PT011", "PT018", "N818"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106"]
+"docker/**" = ["S104", "E702", "C901"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = false
+packages = ["storage_qa_framework"]
+
+[[tool.mypy.overrides]]
+module = ["winrm.*", "allure.*", "boto3.*", "botocore.*"]
+ignore_missing_imports = true

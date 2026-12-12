@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# =============================================================================
+# svc - минимальный супервизор сервисов для контейнеров без systemd
+#
+#   svc {start|stop|restart|status|pid|logs} <name>
+#
+# Описания сервисов лежат в /etc/svc.d/<name>.conf и задают:
+#   CMD="..."              командная строка (должна работать в foreground)
+#   LOG=/var/log/<name>.log
+#   STOP_TIMEOUT=10        секунд до SIGKILL
+#   READY_CMD="..."        необязательная проверка готовности (опрашивается после старта)
+#
+# ServiceManager фреймворка использует systemctl, если он есть, а иначе
+# этот инструмент, поэтому одни и те же тесты работают на ВМ и в контейнерах.
+# =============================================================================
+set -uo pipefail
+
+ACTION="${1:-}"; NAME="${2:-}"
+CONF="/etc/svc.d/${NAME}.conf"
+PIDFILE="/run/svc/${NAME}.pid"
+mkdir -p /run/svc
+
+usage() { echo "usage: svc {start|stop|restart|status|pid|logs} <name>" >&2; exit 64; }
+[[ -n "$ACTION" && -n "$NAME" ]] || usage
+[[ -f "$CONF" ]] || { echo "svc: unknown service '$NAME'" >&2; exit 5; }
+
+CMD=""; LOG="/var/log/${NAME}.log"; STOP_TIMEOUT=10; READY_CMD=""; READY_TIMEOUT=20
+# shellcheck source=/dev/null
+source "$CONF"
+
+is_running() { [[ -f "$PIDFILE" ]] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; }
+
+start() {
+    if is_running; then echo "$NAME already running (pid $(cat "$PIDFILE"))"; return 0; fi
+    mkdir -p "$(dirname "$LOG")"
+    echo "$(date -Is) svc: starting $NAME" >> "$LOG"
+    # setsid: своя группа процессов, чтобы stop() мог отправить сигнал всему дереву.
+    setsid bash -c "exec $CMD" >> "$LOG" 2>&1 < /dev/null &
+    echo $! > "$PIDFILE"
+    if [[ -n "$READY_CMD" ]]; then
+        for _ in $(seq 1 $((READY_TIMEOUT * 4))); do
+            if bash -c "$READY_CMD" >/dev/null 2>&1; then echo "$NAME started (pid $(cat "$PIDFILE"))"; return 0; fi
+            is_running || { echo "$NAME exited during startup, see $LOG" >&2; return 1; }
+            sleep 0.25
+        done
+        echo "$NAME not ready after ${READY_TIMEOUT}s" >&2; return 1
+    fi
+    sleep 0.3
+    is_running && echo "$NAME started (pid $(cat "$PIDFILE"))" || { echo "$NAME failed to start" >&2; return 1; }
+}
+
+stop() {
+    if ! is_running; then echo "$NAME not running"; rm -f "$PIDFILE"; return 0; fi
+    local pid; pid="$(cat "$PIDFILE")"
+    kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null
+    for _ in $(seq 1 $((STOP_TIMEOUT * 10))); do
+        kill -0 "$pid" 2>/dev/null || { rm -f "$PIDFILE"; echo "$NAME stopped"; return 0; }
+        sleep 0.1
+    done
+    kill -KILL -- "-$pid" 2>/dev/null || kill -KILL "$pid" 2>/dev/null
+    rm -f "$PIDFILE"; echo "$NAME killed after ${STOP_TIMEOUT}s"
+}
+
+case "$ACTION" in
+    start)   start ;;
+    stop)    stop ;;
+    restart) stop; start ;;
+    status)  if is_running; then echo "$NAME active (running) pid $(cat "$PIDFILE")"; exit 0; else echo "$NAME inactive (dead)"; exit 3; fi ;;
+    pid)     is_running && cat "$PIDFILE" || exit 3 ;;
+    logs)    tail -n "${3:-100}" "$LOG" ;;
+    *)       usage ;;
+esac

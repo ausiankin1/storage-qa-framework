@@ -1,0 +1,157 @@
+# =============================================================================
+# Тестовый стенд Storage QA
+#
+#   mgmt-net (172.30.0.0/24)  плоскость управления : SSH :22, API storage-agent :8080
+#   data-net (172.31.0.0/24)  плоскость данных     : iSCSI :3260, NFSv4 :2049, S3 :9000
+#
+# Сбои вносятся только на интерфейсе data-net клиента, поэтому управляющий
+# канал, от которого зависят тесты (SSH/API), остаётся здоровым, пока iSCSI/NFS/S3
+# деградируют, - то же разделение, что в реальных SAN (выделенный storage VLAN).
+#
+#   docker compose up -d --build            # SUT + клиент
+#   docker compose --profile ci up -d       # + контроллер Jenkins на :8081
+# =============================================================================
+name: storage-qa
+
+x-common-env: &common-env
+  TZ: UTC
+
+services:
+  storage-target:
+    build:
+      context: ./docker
+      dockerfile: storage-target/Dockerfile
+    image: storage-qa/storage-target:latest
+    hostname: storage-target
+    privileged: true                     # losetup, device-mapper, /dev/kmsg, tgtd
+    environment:
+      <<: *common-env
+      SSH_PASSWORD: ${SSH_PASSWORD:-storageqa}
+      SSH_AUTHORIZED_KEY: ${SSH_AUTHORIZED_KEY:-}
+      VG_NAME: ${VG_NAME:-vg_storage}
+      DISK_COUNT: ${DISK_COUNT:-3}
+      DISK_SIZE_MB: ${DISK_SIZE_MB:-1024}
+      RAID_MODE: ${RAID_MODE:-auto}
+      AGENT_PORT: "8080"
+      QUIESCE_TIMEOUT_S: ${QUIESCE_TIMEOUT_S:-5}
+      STORAGE_AGENT_PATCH_BUG_1427: ${STORAGE_AGENT_PATCH_BUG_1427:-0}
+    volumes:
+      - /dev:/dev                        # new loop/dm nodes must be visible after start
+      - /lib/modules:/lib/modules:ro
+      - target-disks:/var/lib/storage-disks
+      - target-state:/var/lib/storage-agent
+    networks:
+      mgmt-net:
+        ipv4_address: ${TARGET_MGMT_IP:-172.30.0.10}
+        aliases: [target-mgmt]
+      data-net:
+        ipv4_address: ${TARGET_DATA_IP:-172.31.0.10}
+        aliases: [target-data]
+    stop_grace_period: 90s
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 4s
+      start_period: 60s
+      retries: 12
+
+  # Объектный S3-шлюз. SeaweedFS заменяет MinIO, образы которого больше не
+  # скачиваются публично с Docker Hub / Quay.
+  s3:
+    image: chrislusf/seaweedfs:4.57
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        mkdir -p /data /etc/seaweedfs &&
+        printf '{"identities":[{"name":"qa","credentials":[{"accessKey":"%s","secretKey":"%s"}],"actions":["Admin","Read","Write","List","Tagging"]}]}'
+        "$$S3_ACCESS_KEY" "$$S3_SECRET_KEY" > /etc/seaweedfs/s3.json &&
+        exec weed server -dir=/data -ip=127.0.0.1 -ip.bind=0.0.0.0 -volume.max=0
+        -s3 -s3.port=9000 -s3.config=/etc/seaweedfs/s3.json
+    environment:
+      <<: *common-env
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-storageqa}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-storageqa-secret}
+    volumes:
+      - s3-data:/data
+    networks:
+      data-net:
+        ipv4_address: ${S3_DATA_IP:-172.31.0.30}
+        aliases: [s3-data]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9000/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  client:
+    build:
+      context: .
+      dockerfile: docker/client/Dockerfile
+    image: storage-qa/client:latest
+    hostname: storage-client
+    privileged: true                     # iscsid netlink, mount, tc/netem, iptables, tcpdump
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]
+    environment:
+      <<: *common-env
+      TARGET_HOST: target-mgmt
+      TARGET_DATA_HOST: target-data
+      S3_ENDPOINT: http://s3-data:9000
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-storageqa}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-storageqa-secret}
+      SSH_USER: root
+      SSH_PASSWORD: ${SSH_PASSWORD:-storageqa}
+      PERF_PROFILE: ${PERF_PROFILE:-ci}
+    volumes:
+      - /dev:/dev
+      - /lib/modules:/lib/modules:ro
+    networks:
+      mgmt-net:
+        ipv4_address: ${CLIENT_MGMT_IP:-172.30.0.20}
+      data-net:
+        ipv4_address: ${CLIENT_DATA_IP:-172.31.0.20}
+    depends_on:
+      storage-target:
+        condition: service_healthy
+      s3:
+        condition: service_healthy
+
+  jenkins:
+    profiles: ["ci"]
+    build:
+      context: ./docker/jenkins
+    image: storage-qa/jenkins:latest
+    environment:
+      <<: *common-env
+      JENKINS_ADMIN_ID: ${JENKINS_ADMIN_ID:-admin}
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:-admin}
+      REPO_URL: ${REPO_URL:-file:///workspace}
+      REPO_BRANCH: ${REPO_BRANCH:-*/main}
+    ports:
+      - "${JENKINS_PORT:-8081}:8080"
+    group_add:
+      - "${DOCKER_GID:-0}"
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/workspace:ro
+    networks: [ci-net]
+
+networks:
+  mgmt-net:
+    driver: bridge
+    ipam:
+      config: [{ subnet: "${MGMT_SUBNET:-172.30.0.0/24}" }]
+  data-net:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: "${DATA_MTU:-1500}"
+    ipam:
+      config: [{ subnet: "${DATA_SUBNET:-172.31.0.0/24}" }]
+  ci-net:
+    driver: bridge
+
+volumes:
+  target-disks:
+  target-state:
+  s3-data:
+  jenkins-home:

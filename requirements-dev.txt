@@ -1,0 +1,8 @@
+-r requirements.txt
+pywinrm>=0.4.3        # Windows client adapter (optional at runtime)
+ruff==0.17.7            # pinned: lint rules change between releases
+mypy==2.4.1
+types-requests
+types-PyYAML
+types-paramiko
+boto3-stubs[s3]

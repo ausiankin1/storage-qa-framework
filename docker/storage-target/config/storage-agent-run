@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Обёртка запуска: сервисы, перезапущенные по SSH, не наследуют окружение
+# контейнера, поэтому entrypoint сохраняет настройки агента в agent.env.
+set -a
+# shellcheck source=/dev/null
+[[ -f /etc/storage-agent/agent.env ]] && . /etc/storage-agent/agent.env
+set +a
+exec python3 -u /opt/storage-agent/storage_agent.py serve
